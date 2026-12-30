@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr Garden: Munnar Tea, Spices and Honey</title>
+<meta name="claude:search" content="Online store design for Mr Garden, selling Munnar tea, whole spices and honey in India. Visitors browse, search and filter products, view details, fill a cart and send the order by WhatsApp. Cream, sage and forest green with serif headings.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6f1e4;--paper:#fffdf8;--sage:#a9c272;--forest:#203d2b;--gold:#a8842f;--ink:#223027;--line:#ddd5bf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--cream:#141d17;--paper:#1c2820;--forest:#c5d99a;--gold:#d8b35c;--ink:#ece8da;--line:#35443a;color-scheme:dark}}
+:root[data-theme=dark]{--cream:#141d17;--paper:#1c2820;--forest:#c5d99a;--gold:#d8b35c;--ink:#ece8da;--line:#35443a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--cream);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--forest);line-height:1.1}
+h1{font-size:clamp(2.6rem,6.5vw,4.8rem)}h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:24px}h3{font-size:1.45rem}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.w{max-width:1160px;margin:auto;padding:0 20px}section{padding:64px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--cream);border-bottom:1px solid var(--line)}
+header .w{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding-block:12px}
+.logo{font-size:1.8rem;margin-right:auto}nav{display:flex;gap:20px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--forest);background:var(--forest);color:var(--cream);padding:11px 24px;border-radius:2px;font:400 15px Jost,sans-serif;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}.btn.o{background:none;color:var(--forest)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero p{margin:20px 0 28px;max-width:44ch;font-size:1.15rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trio{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;align-items:end}
+.trio img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:200px 200px 3px 3px}.trio img:nth-child(2){aspect-ratio:3/6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:36px 24px}
+.card{display:flex;flex-direction:column;gap:6px}
+.pic{width:100%;aspect-ratio:1;object-fit:contain;background:var(--paper);border:1px solid var(--line)}
+.price{font-weight:500;font-size:1.1rem}.price small,.note{font-weight:300;font-size:.82rem;opacity:.75}
+.card .btn{margin-top:auto}
+.cats a{position:relative}.cats img{aspect-ratio:4/5;object-fit:cover;width:100%;margin-bottom:10px}
+.band{background:#203d2b;color:#f6f1e4}.band h2,.band h3{color:#f6f1e4}.band h3{border-top:1px solid #a8842f;padding-top:14px;margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.leaf{background:#f4f0e3;padding:20px;width:100%}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px 12px;width:100%;border-radius:2px}
+form,.stack{display:grid;gap:12px}.row input,.row select{width:auto;flex:1;min-width:150px}
+.box{background:var(--paper);border:1px solid var(--line);padding:24px}
+footer{border-top:1px solid var(--line);padding:48px 0 90px}
+#cart{position:fixed;top:0;bottom:0;right:0;width:min(400px,100%);background:var(--paper);z-index:20;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;border-left:1px solid var(--line);display:none}
+#cart.open{display:block}.line{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.line span{flex:1}
+.size{padding:5px 14px}
+.q{width:30px;height:30px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+#wa{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8}
+#msg{position:fixed;left:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#203d2b;color:#fff;padding:10px 16px;z-index:30;max-width:75%}#msg:empty{display:none}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}section{padding:44px 0}}
+.hero{position:relative;overflow:hidden}
+.hero h1{animation:rise 1s both}.hero p,.hero .row{animation:rise 1s .25s both}
+.trio img{animation:rise 1.1s both}.trio img:nth-child(2){animation-delay:.2s}.trio img:nth-child(3){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.fall{position:absolute;top:-30px;width:18px;height:10px;background:#a9c272;border-radius:100% 0;opacity:.7;pointer-events:none;animation:fall 11s linear infinite}
+@keyframes fall{to{transform:translate(90px,800px) rotate(540deg)}}
+#brew{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;--tea:#8a3f14}
+#brew svg{width:100%;max-width:380px;margin:auto}
+.liq{fill:var(--tea);transition:fill 1s}
+.pour .fill{animation:fill 1.8s cubic-bezier(.3,.7,.3,1) both}
+@keyframes fill{from{transform:translateY(170px)}}
+.steam{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:40 80;animation:steam 3s linear infinite}
+@keyframes steam{to{stroke-dashoffset:-120}}
+.fly{position:fixed;z-index:40;width:26px;height:15px;background:#a9c272;border-radius:100% 0;pointer-events:none}
+@media(max-width:760px){#brew{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#home">Mr Garden</a><nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#account">Account</a></nav><button class="btn o" id="cbtn">Cart (0)</button></div></header>
+<main id="app"></main>
+<footer><div class="w split"><div class="stack"><span class="logo">Mr Garden</span><p>Tea from Munnar, natural spices and honey.</p><nav><a href="#shop">Shop</a><a href="#track">Track an order</a><a href="#contact">Contact</a></nav></div>
+<form id="news"><h3>Get news from Mr Garden</h3><div class="row"><input type="email" required placeholder="Your email" aria-label="Your email"><button class="btn">Subscribe</button></div></form></div></footer>
+<aside id="cart" aria-label="Shopping cart"></aside>
+<button class="btn" id="wa">WhatsApp us</button>
+<div id="msg" role="status"></div>
+<script>
+// EDIT YOUR BUSINESS DETAILS AND PRICES HERE
+const WHATSAPP='', EMAIL='', PHONE='', SOCIAL={Instagram:'',Facebook:''};
+const SAMPLE=false; // prices in rupees; null shows "Price on request"
+const tea='Classic loose-leaf tea from Munnar with a natural aroma.', tc='Tea leaves', dry='Store airtight in a cool, dry place, away from sunlight and moisture.';
+const P=[
+['tea','Classic Munnar Tea','Tea',[['100 g',49],['250 g',99],['500 g',189]],tea,tc],
+...[['masala','Masala Tea',[89,199,379],'Munnar tea blended with spices.','Tea, spices'],['ginger','Ginger Tea',[89,199,379],'Munnar tea with the warmth of ginger.','Tea, ginger'],['rose','Rose Black Tea',[89,199,379],'Black tea from Munnar with a rose note.','Black tea, rose'],['lemon','Lemon Black Tea',[99,229,429],'Black tea from Munnar with a bright lemon note.','Black tea, lemon']].map(a=>[a[0],a[1],'Tea',['100 g','250 g','500 g'].map((w,i)=>[w,a[2][i]]),a[3],a[4]]),
+['cardamom','Cardamom','Spices',[['100 g',250]],'Whole green pods for chai, sweets and rice.','Whole green cardamom'],
+['clove','Clove','Spices',[['50 g',null]],'Warm, strong whole cloves for masalas and tea.','Whole cloves'],
+['pepper','Black Pepper','Spices',[['50 g',73],['100 g',149]],'Whole peppercorns to grind fresh.','Whole black pepper'],
+['cinnamon','Cinnamon','Spices',[['50 g',75],['100 g',129]],'Sweet, woody sticks for curries and drinks.','Cinnamon sticks'],
+['bay','Bay Leaf','Spices',[['50 g',25],['100 g',40]],'Whole dried leaves for biryani and gravies.','Dried bay leaves'],
+['honey','Natural Honey','Honey',[['500 g',249]],'A spoonful of nature’s goodness.','Honey']
+].map(a=>({id:a[0],n:a[1],c:a[2],s:a[3],d:a[4],i:a[5]}));
+const sel={};
+const $=s=>document.querySelector(s), get=id=>P.find(p=>p.id===id), rs=n=>'₹'+n.toLocaleString('en-IN');
+const size=p=>p.s[sel[p.id]||0];
+const price=p=>`<span class="price">${size(p)[1]==null?'Price on request':rs(size(p)[1])}</span>`;
+const buy=p=>size(p)[1]==null?`<button class="btn" data-wa="Hello Mr Garden, what is the price of ${p.n} ${size(p)[0]}?">Ask price on WhatsApp</button>`:`<button class="btn" data-add="${p.id}|${sel[p.id]||0}">Add to cart</button>`;
+const sizes=p=>`<div class="row" role="group" aria-label="Pack size">${p.s.map((x,i)=>`<button class="btn size ${i===(sel[p.id]||0)?'':'o'}" data-size="${p.id}|${i}" aria-pressed="${i===(sel[p.id]||0)}">${x[0]}</button>`).join('')}</div>`;
+const img=(f,c='pic',alt='Mr Garden product')=>`<img class="${c}" src="img/${f}.jpg" alt="${alt}">`;
+const photo=p=>['masala','ginger','rose','lemon'].includes(p.id)?`<div>${img('leaf','pic',p.n+', photo coming soon')}<small class="note">Photo coming soon</small></div>`:img(p.id==='tea'?'tea'+parseInt(size(p)[0]):p.id,'pic','Mr Garden '+p.n);
+let cart={};try{cart=JSON.parse(localStorage.getItem('mgcart'))||{}}catch(e){}
+const card=p=>`<article class="card" data-card="${p.id}"><a href="#p-${p.id}">${photo(p)}<h3>${p.n}</h3></a><p>${p.d}</p>${sizes(p)}${price(p)}${buy(p)}</article>`;
+const say=t=>{$('#msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('#msg').textContent='',3500)};
+const wa=t=>WHATSAPP?window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank'):say('WhatsApp number has not been added yet.');
+const line=k=>{const[id,i]=k.split('|'),p=get(id);return p&&p.s[i]&&p.s[i][1]!=null?{n:p.n,w:p.s[i][0],p:p.s[i][1]}:null};
+const total=()=>Object.entries(cart).reduce((t,[k,q])=>t+line(k).p*q,0);
+const items=()=>Object.entries(cart).map(([k,q])=>`${line(k).n} ${line(k).w} × ${q}`).join(', ');
+function drawCart(){
+for(const k in cart)if(!line(k)||cart[k]<1)delete cart[k];
+try{localStorage.setItem('mgcart',JSON.stringify(cart))}catch(e){}
+$('#cbtn').textContent=`Cart (${Object.values(cart).reduce((a,b)=>a+b,0)})`;
+$('#cart').innerHTML=`<div class="row"><h2 style="margin:0;flex:1">Your cart</h2><button class="btn o" data-close>Close</button></div>`+(Object.keys(cart).length?Object.entries(cart).map(([k,q])=>`<div class="line"><span>${line(k).n}, ${line(k).w}<br>${rs(line(k).p*q)}</span><button class="q" data-q="${k}" data-n="-1" aria-label="Remove one">−</button>${q}<button class="q" data-q="${k}" data-n="1" aria-label="Add one">+</button></div>`).join('')+`<p class="price" style="margin:16px 0">Subtotal ${rs(total())}</p><a class="btn" href="#checkout" data-close>Go to checkout</a>`:'<p style="margin:20px 0">Your cart is empty.</p><a class="btn" href="#shop" data-close>Explore products</a>')}
+let cat='All';
+function list(){const q=$('#s').value.toLowerCase(),o=$('#o').value;let l=P.filter(p=>(cat==='All'||p.c===cat)&&(p.n+p.c+p.s.map(x=>x[0]).join(' ')).toLowerCase().includes(q));if(o)l.sort((a,b)=>(a.s[0][1]==null)-(b.s[0][1]==null)||o*(a.s[0][1]-b.s[0][1]));
+$('#list').innerHTML=(l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p>No products match. Try another word or category.</p>')+(cat==='Tea'?'<p style="margin-top:28px">Green tea is coming soon.</p>':'')+(cat==='Honey'?'<p style="margin-top:28px">More honey pack sizes are coming soon.</p>':'')}
+const TEAS={tea:'#8a3f14',masala:'#a8602a',ginger:'#c4861f',rose:'#9c2f45',lemon:'#cf9a12'};
+let br='tea';
+const info=()=>{const p=get(br);return `<h3>${p.n}</h3><p>${p.d}</p><p class="price">From ${rs(p.s[0][1])}</p><a class="btn" href="#p-${p.id}">Choose pack size</a>`};
+const brew=()=>`<section id="brew" class="pour" style="--tea:${TEAS[br]}"><svg viewBox="0 0 320 300" role="img" aria-label="Illustration of a glass cup of tea"><path class="steam" d="M120 80c-25-25 25-35 0-65"/><path class="steam" style="animation-delay:-1s" d="M155 80c-25-25 25-35 0-65"/><path class="steam" style="animation-delay:-2s" d="M190 80c-25-25 25-35 0-65"/><clipPath id="cup"><path d="M62 100h186l-18 130q-5 30-40 30h-70q-35 0-40-30z"/></clipPath><g clip-path="url(#cup)"><g class="fill"><rect class="liq" x="50" y="125" width="220" height="150"/><ellipse cx="155" cy="125" rx="100" ry="7" fill="#fff" opacity=".25"/></g></g><g fill="none" stroke="var(--forest)" stroke-width="3"><path d="M62 100h186l-18 130q-5 30-40 30h-70q-35 0-40-30z"/><path d="M244 125c65-5 55 90-16 85M45 278h220"/></g></svg><div><h2>Pick your brew</h2><div class="row" style="margin-bottom:20px">${Object.keys(TEAS).map(k=>`<button class="btn ${k===br?'':'o'}" data-brew="${k}" aria-pressed="${k===br}">${get(k).n.replace(' Tea','').replace('Classic ','')}</button>`).join('')}</div><div id="binfo" aria-live="polite">${info()}</div></div></section>`;
+const V={
+home:()=>`<div class="w"><section class="hero">${[8,28,46,67,88].map((x,i)=>`<i class="fall" style="left:${x}%;animation-delay:-${i*2.3}s"></i>`).join('')}<div><h1>A Taste of Nature, A Touch of Purity.</h1><p>Discover the goodness of carefully selected teas from Munnar, authentic spices and natural honey.</p><div class="row"><a class="btn" href="#shop">Explore Products</a><a class="btn o" href="#about">Our Story</a></div></div><div class="trio">${img('cardamom','')}${img('tea500','')}${img('honey','')}</div></section>
+${brew()}<section><h2>Shop by category</h2><div class="grid cats">${[['Tea','tea250'],['Spices','cinnamon'],['Honey','honey']].map(c=>`<a href="#shop" data-cat="${c[0]}">${img(c[1],'')}<h3>${c[0]}</h3></a>`).join('')}</div></section>
+<section><h2>Best sellers</h2><div class="grid">${['tea','honey','cardamom','pepper'].map(i=>card(get(i))).join('')}</div></section></div>
+<section class="band"><div class="w"><h2>Why choose Mr Garden</h2><div class="grid">${[['Freshness','Food chosen to keep its aroma and flavour.'],['Purity','Simple ingredients, clearly named on every pack.'],['Authenticity','Familiar spices and teas with their true character.'],['Quality','Careful selection, from the leaf to the jar.']].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>
+<div class="w"><section class="split"><img class="leaf" src="img/leaf.jpg" alt="Botanical drawing of a tea sprig"><div><h2>Rooted in nature</h2><p>Mr Garden is built around nature, quality and authenticity. Our promise is to put freshness and purity first in every pack of tea, spice and honey.</p><p style="margin-top:20px"><a class="btn o" href="#about">Read our story</a></p></div></section>
+<section><h2>From our customers</h2><p class="box">Customer reviews will appear here once orders begin. Bought from us? <a href="#contact"><u>Tell us what you thought</u></a>.</p></section></div>`,
+shop:()=>`<section class="w"><h2>Our products</h2><div class="row" style="margin-bottom:28px">${['All','Tea','Spices','Honey'].map(c=>`<button class="btn ${c===cat?'':'o'}" data-f="${c}">${c}</button>`).join('')}<input id="s" type="search" placeholder="Search products" aria-label="Search products"><select id="o" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="list"></div></section>`,
+about:()=>`<section class="w split"><div class="stack"><h1>Our story</h1><p>Mr Garden is built around a simple idea of what food from the garden should be: fresh, pure and true to itself.</p><p>We bring together tea from Munnar, whole spices and honey, and we present each one plainly, so you know what you are taking home.</p><h3>Our quality promise</h3><p>Freshness, purity, authenticity and quality guide what we put our name on.</p><a class="btn" href="#shop">Explore Products</a></div><img class="leaf" src="img/leaf.jpg" alt="Botanical drawing of a tea sprig"></section><section class="w grid">${img('tea100')}${img('clove')}${img('honey')}</section>`,
+product:p=>`<section class="w split">${photo(p)}<div class="stack"><h1>${p.n}</h1><p>${p.d}</p>${price(p)}${sizes(p)}<div class="row">${buy(p)}<button class="btn o" data-wa="Hello Mr Garden, I am interested in ${p.n} ${size(p)[0]}.">Ask on WhatsApp</button></div><h3>Ingredients</h3><p>${p.i}</p><h3>Storage</h3><p>${p.c==='Honey'?'Keep the lid closed and store at room temperature. Honey may crystallise naturally. Not for infants under 12 months.':dry}</p><h3>Delivery</h3><p>Delivery areas, charges and timelines will be confirmed with your order.</p><h3>Reviews</h3><p>No reviews yet.</p></div></section>`,
+checkout:()=>Object.keys(cart).length?`<section class="w split"><form id="order"><h2>Checkout</h2><input name="n" required placeholder="Full name" aria-label="Full name"><input name="m" required inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" aria-label="Mobile number"><textarea name="a" required placeholder="Delivery address" aria-label="Delivery address"></textarea><input name="z" required pattern="[1-9][0-9]{5}" placeholder="PIN code" aria-label="PIN code"><select name="pay" aria-label="Payment method"><option>UPI</option><option>Credit or debit card</option><option>Net banking</option><option>Cash on delivery</option></select><button class="btn">Send order on WhatsApp</button><p class="note">No money is taken on this site. Payment is arranged after we confirm your order.</p></form><div class="box"><h3>Order summary</h3><p>${items()}</p><p class="price">Subtotal ${rs(total())}${SAMPLE?' (sample prices)':''}</p></div></section>`:'<section class="w"><h2>Your cart is empty</h2><a class="btn" href="#shop">Explore products</a></section>',
+contact:()=>`<section class="w split"><form id="contact"><h2>Contact us</h2><input name="n" required placeholder="Your name" aria-label="Your name"><textarea name="t" rows="5" required placeholder="Your message" aria-label="Your message"></textarea><button class="btn">Send message</button></form><div class="box stack"><p>Email: ${EMAIL||'to be added'}</p><p>Phone: ${PHONE||'to be added'}</p>${Object.entries(SOCIAL).map(([k,u])=>u?`<a href="${u}" target="_blank">${k}</a>`:`<p>${k}: to be added</p>`).join('')}</div></section>`,
+account:()=>`<section class="w"><h2>Your account</h2><p class="box">Sign-in and order history are not switched on yet. You can order as a guest at checkout.</p></section>`,
+track:()=>`<section class="w"><h2>Track an order</h2><form id="trk" class="box"><input name="id" required placeholder="Order number" aria-label="Order number"><button class="btn">Ask for status on WhatsApp</button></form></section>`};
+function route(){const h=location.hash.slice(1)||'home',p=h.startsWith('p-')&&get(h.slice(2));$('#app').innerHTML=p?V.product(p):(V[h]||V.home)();if($('#list')){list();$('#s').oninput=$('#o').onchange=list}scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-brew],[data-size],[data-q],[data-close],[data-f],[data-cat],[data-wa],#cbtn,#wa');if(!t)return;const d=t.dataset;
+if(d.brew){br=d.brew;const b=$('#brew');b.style.setProperty('--tea',TEAS[br]);b.classList.remove('pour');void b.offsetWidth;b.classList.add('pour');$('#binfo').innerHTML=info();b.querySelectorAll('[data-brew]').forEach(x=>{const on=x.dataset.brew===br;x.classList.toggle('o',!on);x.setAttribute('aria-pressed',on)})}
+if(d.add&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const a=t.getBoundingClientRect(),c=$('#cbtn').getBoundingClientRect(),l=document.createElement('i');l.className='fly';l.style.left=a.left+a.width/2+'px';l.style.top=a.top+'px';document.body.append(l);l.animate([{transform:'none'},{transform:`translate(${c.left-a.left-a.width/2+20}px,${c.top-a.top}px) rotate(400deg)`}],{duration:800,easing:'ease-in-out'}).onfinish=()=>l.remove()}
+if(d.add){cart[d.add]=(cart[d.add]||0)+1;drawCart();say('Added to cart')}
+if(d.q){cart[d.q]+=+d.n;drawCart()}
+if('close'in d)$('#cart').classList.remove('open');
+if(t.id==='cbtn')$('#cart').classList.add('open');
+if(d.size){const[id,i]=d.size.split('|');sel[id]=+i;if(location.hash.startsWith('#p-')){const y=scrollY;route();scrollTo(0,y)}else document.querySelectorAll(`[data-card="${id}"]`).forEach(c=>c.outerHTML=card(get(id)))}
+if(d.f){cat=d.f;route()}if(d.cat)cat=d.cat;
+if(d.wa)wa(d.wa);if(t.id==='wa')wa('Hello Mr Garden, I have a question.')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#cart').classList.remove('open')});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.getAttribute('id'),d=Object.fromEntries(new FormData(e.target));
+if(f==='order')wa(`New order: ${items()}. Subtotal ${rs(total())}. ${d.n}, ${d.m}, ${d.a}, ${d.z}. Payment: ${d.pay}`);
+if(f==='contact')wa(`Hello, I am ${d.n}. ${d.t}`);
+if(f==='trk')wa('Please share the status of order '+d.id);
+if(f==='news')say('Sign-up is not switched on yet, so your email was not saved.')});
+addEventListener('hashchange',route);drawCart();route();
+</script>
+</body>
+</html>
